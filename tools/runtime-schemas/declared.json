@@ -1,0 +1,18 @@
+{
+  "exceptions": [
+    {
+      "runtime": "opencode",
+      "tool": null,
+      "tokens": ["todowrite"],
+      "phrase": "Use `todowrite` with the complete todo list when exposed, or a local checklist if the tool is unavailable",
+      "why": "OpenCode 2's default probed variant does not expose todowrite; only this guarded fallback wording is excepted"
+    },
+    {
+      "runtime": "opencode",
+      "tool": null,
+      "tokens": ["cancel"],
+      "phrase": "Use `cancel` only if the session exposes it (requires experimental full Code Mode); follow the stop rules below either way",
+      "why": "OpenCode 2's default probed variant does not expose cancel; only this guarded wording pointing to the stop rules is excepted"
+    }
+  ]
+}

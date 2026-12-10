@@ -1,0 +1,25 @@
+# Dependencies
+node_modules/
+
+# Local OpenCode overrides and session artifacts
+.opencode/pstack-models.md
+.audit/
+todo.md
+
+# Logs and temporary files
+*.log
+npm-debug.log*
+*.tmp
+tmp/
+
+# Test and coverage output
+coverage/
+.nyc_output/
+
+# Editor and OS metadata
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*.swo

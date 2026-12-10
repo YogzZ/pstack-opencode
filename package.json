@@ -1,0 +1,38 @@
+{
+  "name": "pstack-for-opencode",
+  "private": true,
+  "version": "0.9.184",
+  "type": "module",
+  "description": "pstack core skills, bundled subagents, and native OpenCode 2 plugin pipeline, ported from michael-denyer/pstack-claude (original pstack by Lauren Tan / poteto).",
+  "homepage": "https://github.com/YogzZ/pstack-opencode",
+  "repository": "https://github.com/YogzZ/pstack-opencode",
+  "license": "MIT",
+  "keywords": [
+    "opencode",
+    "opencode-plugin",
+    "pstack",
+    "poteto-mode",
+    "workflow",
+    "principles",
+    "subagents",
+    "skills"
+  ],
+  "exports": {
+    "./server": "./plugins/pstack/opencode/index.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "typecheck": "tsc --noEmit",
+    "generate": "node tools/generate.mjs",
+    "check": "npm run typecheck && node tools/generate.mjs --check && node tools/runtime-schemas.mjs",
+    "validate-skills": "node tools/validate-skills.mjs plugins/pstack/skills",
+    "test": "node --test tests/opencode.test.mjs tests/pstack-tools.test.mjs tests/worktree-audit.test.mjs",
+    "smoke": "node tests/opencode-smoke.mjs",
+    "probe-schema": "node tools/runtime-schema-probe.mjs"
+  },
+  "devDependencies": {
+    "@opencode/plugin": "^2.5.1",
+    "@types/node": "^26.6.11",
+    "typescript": "^7.0.2"
+  }
+}
