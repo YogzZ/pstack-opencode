@@ -117,7 +117,7 @@ Requires Node.js 20+. Install `devDependencies` (`npm install`) for TypeScript t
 
 ```bash
 # Compile TypeScript plugin sources (plugins/pstack/opencode/*.ts -> *.js)
-npm run build
+npm run compile
 
 # Run strict typecheck + generator freshness check + OpenCode tool schema validation
 npm run check

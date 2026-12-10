@@ -241,5 +241,5 @@ Registered with `codemode: true` (accessible in `execute` under `tools.pstack.*`
   Set `"commandPrefix": "pstack-"` in the plugin's `options` object in `opencode.jsonc` and run `/reload`.
 - **Run full repository verification:**
   ```bash
-  npm run build && npm run check && npm run validate-skills && npm test && npm run smoke
+  npm run compile && npm run check && npm run validate-skills && npm test && npm run smoke
   ```

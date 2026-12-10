@@ -4,10 +4,21 @@ export const MODEL_SHEET_JS = `${PLUGIN}/lib/model-sheet.mjs`;
 
 export const roleSkills = (models) => [...new Set(models.roles.map((r) => r.skill))].sort();
 
+const GIT_PREPARE_SCRIPTS = ["postinstall", "build", "preinstall", "install", "prepack", "prepare"];
+
 export function validateOpenCodePackage(manifest, { pathExists }) {
   const entry = "./plugins/pstack/opencode/index.js";
   if (manifest.exports?.["./server"] !== entry) throw new Error(`package.json: exports["./server"] must be ${entry}`);
   if (!pathExists(entry.slice(2))) throw new Error(`package.json: ${entry} does not exist`);
+  // OpenCode 2's single-file binary embeds pacote, which triggers git dep
+  // preparation (spawning process.execPath with npm flags) whenever a Git
+  // package declares workspaces or any of these lifecycle/build script names.
+  if (manifest.workspaces) throw new Error("package.json: workspaces triggers broken git dep preparation in opencode plugin add");
+  for (const name of GIT_PREPARE_SCRIPTS) {
+    if (manifest.scripts && Object.hasOwn(manifest.scripts, name)) {
+      throw new Error(`package.json: scripts.${name} triggers broken git dep preparation in opencode plugin add; rename it (e.g. "compile")`);
+    }
+  }
 }
 
 export function openCodeModelNamesSection(models) {

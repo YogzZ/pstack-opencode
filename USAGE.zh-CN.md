@@ -205,5 +205,5 @@ opencode api get /api/command
 * **模型配置未生效**：运行 `opencode models` 核对 `providerID/modelID[#variant]` 是否为已启用的 chat 模型；无效配置会在 `~/.local/share/opencode/log/opencode.log` 中打印 `[pstack]` 警告并自动跳过。
 * **本地全量校验**：
   ```bash
-  npm run build && npm run check && npm run validate-skills && npm test && npm run smoke
+  npm run compile && npm run check && npm run validate-skills && npm test && npm run smoke
   ```

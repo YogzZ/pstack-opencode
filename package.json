@@ -21,7 +21,7 @@
     "./server": "./plugins/pstack/opencode/index.js"
   },
   "scripts": {
-    "build": "tsc",
+    "compile": "tsc",
     "typecheck": "tsc --noEmit",
     "generate": "node tools/generate.mjs",
     "check": "npm run typecheck && node tools/generate.mjs --check && node tools/runtime-schemas.mjs",

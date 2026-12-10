@@ -551,10 +551,13 @@ describe("model sheet hook switch grammar", () => {
 describe("OpenCode package", () => {
   const manifest = JSON.parse(readFileSync(join(root, "package.json"), "utf8"));
   const pathExists = (path) => existsSync(join(root, path));
-  test("validates the native server entry and rejects a missing entry or file", () => {
+  test("validates the native server entry and rejects missing entry, missing file, or git-prepare triggers", () => {
     assert.doesNotThrow(() => validateOpenCodePackage(manifest, { pathExists }));
     assert.throws(() => validateOpenCodePackage({ ...manifest, exports: {} }, { pathExists }), /\.\/server/);
     assert.throws(() => validateOpenCodePackage(manifest, { pathExists: () => false }), /does not exist/);
+    assert.throws(() => validateOpenCodePackage({ ...manifest, scripts: { build: "tsc" } }, { pathExists }), /scripts\.build/);
+    assert.throws(() => validateOpenCodePackage({ ...manifest, scripts: { prepare: "tsc" } }, { pathExists }), /scripts\.prepare/);
+    assert.throws(() => validateOpenCodePackage({ ...manifest, workspaces: ["packages/*"] }, { pathExists }), /workspaces/);
   });
 });
 
